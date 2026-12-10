@@ -1,0 +1,32 @@
+# MahLogic Africa blog
+
+Posts in this repo appear on https://mahlogic.africa/blog within about 10 minutes of being pushed (instantly if the webhook is set up). The website never needs a rebuild.
+
+## Writing a post
+
+1. Create a file in `posts/`. The file name becomes the URL, so use lowercase words and dashes: `posts/courier-dispatch-software.md` → `/blog/courier-dispatch-software`.
+2. Start the file with this header:
+
+```markdown
+---
+title: How courier dispatch software saves time
+description: One or two sentences shown on Google and on the blog list (aim for 120–160 characters).
+date: 2026-12-15
+tags: [logistics, dispatch]
+cover: images/courier-dispatch.png
+author: MahLogic Africa
+draft: false
+---
+
+Your post starts here, written in Markdown.
+```
+
+3. Put images in `images/` and link them like `![Dispatch board](../images/dispatch.png)`.
+4. Commit and push to `main`.
+
+## Rules
+
+- `draft: true` hides a post. A `date` in the future hides it until that day.
+- Files starting with `_` are ignored, so `_template.md` is a safe place for notes.
+- Use `##` for section headings (the page already has the title as the main heading).
+- Tags are lowercase and become topic pages, e.g. `/blog/tag/logistics`.
