@@ -1,6 +1,6 @@
 # MahLogic Africa blog
 
-Posts in this repo appear on https://mahlogic.africa/blog within about 10 minutes of being pushed (instantly if the webhook is set up). The website never needs a rebuild.
+Posts in this repo (`MahLogic/blog`) appear on https://mahlogic.africa/blog within about 10 minutes of being pushed (instantly if the webhook is set up). The website never needs a rebuild.
 
 ## Writing a post
 
