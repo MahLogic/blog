@@ -3,7 +3,7 @@ name: Update posts.json
 on:
   push:
     branches: [main]
-    paths: ["posts/**", "scripts/build-index.mjs"]
+    paths: ["posts/**", "scripts/**"]
   workflow_dispatch:
 
 permissions:
@@ -18,9 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Save the previous posts.json
+        run: git show "${{ github.event.before }}:posts.json" > /tmp/posts-old.json 2>/dev/null || echo '{"posts":[]}' > /tmp/posts-old.json
       - name: Build posts.json
         run: node scripts/build-index.mjs
       - name: Commit if changed
@@ -34,3 +38,8 @@ jobs:
           git add posts.json
           git commit -m "Update posts.json"
           git push
+      - name: Tell Bing and other IndexNow engines about new or changed posts
+        env:
+          # Public key, also served at https://mahlogic.africa/<key>.txt
+          INDEXNOW_KEY: 4f2b752981077b4b89d0bac37c916c2e
+        run: node scripts/indexnow.mjs /tmp/posts-old.json posts.json

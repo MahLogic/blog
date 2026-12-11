@@ -38,3 +38,8 @@ Your post starts here, written in Markdown.
 You don't edit it by hand. The **Update posts.json** GitHub Action rebuilds it on every push to `posts/` and commits the change. Drafts (`draft: true`) and files starting with `_` are left out. Posts with a future date are listed but stay hidden on the site until that day.
 
 To rebuild it yourself: `node scripts/build-index.mjs`. The script also fails with a clear message if a post is missing its title or date.
+
+## Getting posts indexed
+
+- **Google:** the site's sitemap (`https://mahlogic.africa/sitemap.xml`) lists every post with its date. Google rereads it on its own. For an important post, paste its URL into Search Console's URL Inspection and click **Request indexing**.
+- **Bing, Yandex and others:** the Action pings IndexNow with every new, changed or removed post URL, so they hear about it within minutes.
