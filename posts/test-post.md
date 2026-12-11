@@ -1,6 +1,6 @@
 ---
 title: Test post – checking the blog works
-description: A temporary post to check that new blog posts appear on mahlogic.africa without rebuilding the site.
+description: A temporary post that checks new blog posts appear on mahlogic.africa without rebuilding the site.
 date: 2026-12-11
 tags: [test]
 author: MahLogic Africa
