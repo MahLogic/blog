@@ -30,3 +30,11 @@ Your post starts here, written in Markdown.
 - Files starting with `_` are ignored, so `_template.md` is a safe place for notes.
 - Use `##` for section headings (the page already has the title as the main heading).
 - Tags are lowercase and become topic pages, e.g. `/blog/tag/logistics`.
+
+## posts.json (the post list)
+
+`posts.json` lists every published post, newest first. The website builds `/blog`, tag pages, the sitemap, RSS and llms.txt from it, then loads each post's Markdown when someone opens it.
+
+You don't edit it by hand. The **Update posts.json** GitHub Action rebuilds it on every push to `posts/` and commits the change. Drafts (`draft: true`) and files starting with `_` are left out. Posts with a future date are listed but stay hidden on the site until that day.
+
+To rebuild it yourself: `node scripts/build-index.mjs`. The script also fails with a clear message if a post is missing its title or date.
