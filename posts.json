@@ -1,4 +1,19 @@
 {
   "version": 1,
-  "posts": []
+  "posts": [
+    {
+      "slug": "what-is-crm-software-small-business-guide",
+      "title": "What is CRM software? A plain guide for South African small businesses",
+      "description": "What CRM software means, what it does for a small business, and how to choose the best CRM for your team without overpaying in dollars.",
+      "date": "2026-12-15",
+      "tags": [
+        "crm",
+        "smes",
+        "guides"
+      ],
+      "author": "MahLogic Africa",
+      "readingMinutes": 5,
+      "path": "posts/what-is-crm-software-small-business-guide.md"
+    }
+  ]
 }
